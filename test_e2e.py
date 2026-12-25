@@ -73,23 +73,23 @@ def db_url_for(database):
         return urlunparse(parsed._replace(path="/" + database))
     host = os.environ.get("PGHOST", "127.0.0.1")
     port = os.environ.get("PGPORT", "5432")
-    user = os.environ.get("PGUSER", "kirimcerdas")
+    user = os.environ.get("PGUSER", "feracerdas")
     password = os.environ.get("PGPASSWORD", "")
     sslmode = os.environ.get("PGSSLMODE", "disable")
     return f"postgres://{user}:{password}@{host}:{port}/{database}?sslmode={sslmode}"
 
 
 def main():
-    api_bin = find_binary([ROOT / ".dist" / "kirimcerdas-api.exe", ROOT / ".dist" / "kirimcerdas-api"])
+    api_bin = find_binary([ROOT / ".dist" / "feracerdas-api.exe", ROOT / ".dist" / "feracerdas-api"])
     opt_bin = find_binary([
-        ROOT / "optimizer" / "target" / "debug" / "kirimcerdas-optimizer.exe",
-        ROOT / "optimizer" / "target" / "debug" / "kirimcerdas-optimizer",
-        ROOT / "optimizer" / "target" / "release" / "kirimcerdas-optimizer.exe",
-        ROOT / "optimizer" / "target" / "release" / "kirimcerdas-optimizer",
+        ROOT / "optimizer" / "target" / "debug" / "feracerdas-optimizer.exe",
+        ROOT / "optimizer" / "target" / "debug" / "feracerdas-optimizer",
+        ROOT / "optimizer" / "target" / "release" / "feracerdas-optimizer.exe",
+        ROOT / "optimizer" / "target" / "release" / "feracerdas-optimizer",
     ])
 
     temp_db = "kc_e2e_" + uuid4().hex[:12]
-    admin_url = db_url_for(os.environ.get("PGDATABASE", "kirimcerdas"))
+    admin_url = db_url_for(os.environ.get("PGDATABASE", "feracerdas"))
     e2e_url = db_url_for(temp_db)
     admin_password = "e2e-" + uuid4().hex
 

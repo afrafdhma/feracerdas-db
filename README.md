@@ -1,5 +1,5 @@
-# kirimcerdas-db
+# feracerdas-db
 
-KirimCerdas PostgreSQL schema, migrations, Compose smoke test, and end-to-end test suite
+FeraCerdas PostgreSQL schema, migrations, Compose smoke test, and end-to-end test suite
 
-Part of the KirimCerdas logistics platform.
+Part of the FeraCerdas logistics platform.

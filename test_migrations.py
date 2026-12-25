@@ -10,7 +10,7 @@ def main():
     schema = "migration_" + uuid4().hex
     psql = ["psql", "-X", "-v", "ON_ERROR_STOP=1"]
     if not os.environ.get("PGDATABASE"):
-        psql = ["docker", "compose", "exec", "-T", "db", *psql, "-U", "kirimcerdas", "-d", "kirimcerdas"]
+        psql = ["docker", "compose", "exec", "-T", "db", *psql, "-U", "feracerdas", "-d", "feracerdas"]
 
     def run(sql):
         if os.environ.get("PGDATABASE"):
